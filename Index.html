@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Flor de loto</title>
+  <link rel="icon" id="icono" href="Loto-logo.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // busca tu logo, termine como termine
+    ['png','jpg','jpeg','webp','ico','gif'].forEach(function (ext) {
+      var img = new Image();
+      img.onload = function () { document.getElementById('icono').href = img.src; };
+      img.src = 'Loto-logo.' + ext;
+    });
+  </script>
+</head>
+<body>
+  <canvas id="c" aria-label="Flor de loto que se abre sobre el agua"></canvas>
+
+  <div id="letra" aria-live="polite">
+    <p id="titulo"></p>
+    <p id="linea"></p>
+  </div>
+
+  <div id="video"><div id="yt"></div></div>
+
+  <nav>
+    <button id="prev" aria-label="Retroceder canción">
+      <svg viewBox="0 0 24 24"><path d="M11 12 20 6v12zM4 12l9-6v12z"/></svg>
+    </button>
+    <button id="play" aria-label="Reproducir">
+      <svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>
+      <svg class="ico-pausa" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+    </button>
+    <button id="next" aria-label="Adelantar canción">
+      <svg viewBox="0 0 24 24"><path d="M13 12 4 18V6zM20 12l-9 6V6z"/></svg>
+    </button>
+  </nav>
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="loto.js"></script>
+  <script src="cancion.js"></script>
+  <script src="musica.js"></script>
+</body>
+</html>
